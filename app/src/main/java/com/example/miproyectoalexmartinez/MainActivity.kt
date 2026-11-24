@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.ui.Modifier
+import com.example.miproyectoalexmartinez.components.layouts.AppConParametros
+import com.example.miproyectoalexmartinez.components.layouts.AppConRutasConstantes
+import com.example.miproyectoalexmartinez.components.layouts.AppNavegacionSimple
 import com.example.miproyectoalexmartinez.components.layouts.Calculadora
 import com.example.miproyectoalexmartinez.components.layouts.CheckBoxConText
 import com.example.miproyectoalexmartinez.components.layouts.Me
@@ -37,7 +40,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             MiproyectoAlexMartinezTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Me(Modifier.padding(innerPadding))
+                    AppConRutasConstantes(Modifier.padding(innerPadding))
                 }
             }
         }

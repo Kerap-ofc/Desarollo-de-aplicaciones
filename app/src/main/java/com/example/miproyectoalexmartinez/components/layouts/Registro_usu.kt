@@ -54,6 +54,8 @@ fun Textomustrato(nom: String, ape: String, estaswi: Boolean, contrad: String, o
 
     if(nom.isNotEmpty() && ape.isNotEmpty() && estaswi && contrad.isNotEmpty() && opciosel.isNotEmpty()){
         butonactive = true
+    }else{
+        butonactive = false
     }
 
     Button(onClick = {textacti = true}, modifier = Modifier,colors = ButtonDefaults.buttonColors(

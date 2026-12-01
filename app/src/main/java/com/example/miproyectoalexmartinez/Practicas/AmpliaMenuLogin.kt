@@ -154,15 +154,9 @@ fun pantallaDetalle1(email: String, esvali:Boolean,encen: Boolean, contra: Strin
         apelli(modifier = Modifier, usu = apel,
             onUserChange = {onApeChange(it)})
         Spacer(modifier = Modifier.height(10.dp))
+        myemail(modifier = Modifier,mail = email , vali = esvali, onUserChange = onmailChange)
         Mypasswordsecreta(pass = contra,
             onPasschange = {onPasschange(it)})
-        Spacer(modifier = Modifier.height(10.dp))
-        myemail(mail = email , vali = esvali, onUserChange = onmailChange)
-
-
-
-
-        Spacer(modifier = Modifier.height(10.dp))
         MiListaRadioButton7(valo = opciosel, onUserChange = {onselChange(it)})
         Spacer(modifier = Modifier.height(10.dp))
         Switch(valor = encen, onUserChange = {onencenChange(it)} )
@@ -192,8 +186,8 @@ fun pantallaDetalle1(email: String, esvali:Boolean,encen: Boolean, contra: Strin
     }
 }
 @Composable
-fun myemail(mail: String, vali: Boolean, onUserChange: (String) -> Unit){
-    OutlinedTextField(
+fun myemail(modifier: Modifier, mail: String, vali: Boolean, onUserChange: (String) -> Unit){
+    TextField(modifier = modifier.fillMaxWidth(),
         value = mail,
         onValueChange = { onUserChange(it)},
         label = { Text("Correo electrónico") },
@@ -255,7 +249,7 @@ fun MiListaRadioButton7( valo: String, onUserChange:(String) -> Unit) {
 fun Mypasswordsecreta(pass: String, onPasschange: (String) -> Unit){
     var password by rememberSaveable {mutableStateOf(true) }
     TextField(
-        modifier = Modifier.padding(top = 10.dp).fillMaxWidth(), value = pass,
+        modifier = Modifier.fillMaxWidth(), value = pass,
         onValueChange = { onPasschange(it) },
         singleLine = true,
         label = { Text("Contraseña") }, keyboardOptions =
